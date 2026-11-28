@@ -33,6 +33,16 @@ pipeline {
 				'''
 			}
 		}
+
+		stage('Build Docker Image') {
+            steps {
+                sh '''
+                    echo "Building Docker Image"
+
+                    docker build -t $IMAGE_NAME .
+                '''
+            }
+        }
 		
 		stage('Docker Login'){
 			environment{
